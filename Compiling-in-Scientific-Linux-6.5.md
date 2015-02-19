@@ -1,8 +1,8 @@
-When compiling python-sopnet on ScientificLinux (or CentOS) 6.x, three dependencies cause problems because the versions available via `yum` are not new enough:
+When compiling python-sopnet on Scientific Linux (or CentOS) 6.x, three dependencies cause problems because the versions available via `yum` are not new enough:
 
 - gcc >= 4.6.x
 - python >= 2.7
-- Boost >= 1.42
+- boost >= 1.42
 
 This page gives options for satisfying each of these dependencies, then a list of additional dependencies available through `yum` at the end.
 
@@ -64,4 +64,6 @@ mkdir -p build
 cd build
 cmake ..
 make
+cd ../test/slices
+./coresolvertest --disableSegment --disableSolution
 ```
