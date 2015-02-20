@@ -1,12 +1,12 @@
-When compiling python-sopnet on Scientific Linux (or CentOS) 6.x, three dependencies cause problems because the versions available via `yum` are not new enough:
+When compiling python-sopnet on Scientific Linux (or CentOS) 6.x, some dependencies cause problems because the versions available via `yum` are not new enough:
 
 - gcc >= 4.6.x
 - python >= 2.7
 - boost >= 1.42
+- HDF5
 
 This page gives options for satisfying each of these dependencies, then a list of additional dependencies available through `yum` at the end. Note that these instructions are for a minimal build and do not include several dependencies necessary for a fully functional CATSOP:
 
-- HDF5
 - PostgreSQL >= 9.3
 - Gurobi >= 5
 
@@ -33,7 +33,7 @@ yum install python27
 scl enable python27 bash
 ```
 
-If you chose to install Developer Toolset 2.1 instead of 3.0, or installed gcc through another means, you must compile python 2.7 yourself. Following [this guide](http://toomuchdata.com/2014/02/16/how-to-install-python-on-centos/):
+If you chose to install Developer Toolset 2.1 instead of 3.0 or installed gcc through another means, you must compile python 2.7 yourself. Following [this guide](http://toomuchdata.com/2014/02/16/how-to-install-python-on-centos/):
 
 ```bash
 yum install zlib-devel bzip2-devel openssl-devel ncurses-devel sqlite-devel readline-devel tk-devel gdbm-devel db4-devel libpcap-devel xz-devel
@@ -59,12 +59,27 @@ cd boost_1_55_0
 
 Note that python must be installed (and enabled through `scl`, if applicable) before compiling boost in order for boost-python to be built and installed.
 
+## HDF5
+
+You can either use a [prebuilt binary RPM](http://www.hdfgroup.org/HDF5/release/obtain5.html) (recommended) or compile from source:
+
+```bash
+wget http://www.hdfgroup.org/ftp/HDF5/current/src/hdf5-1.8.14.tar.gz
+tar -xzvf hdf5-1.8.14.tar.gz
+cd hdf5-1.8.14
+./configure ----prefix=/usr/local/hdf5 --enable-cxx --enable-hl
+make
+make check
+make install
+make check-install
+```
+
 ## Additional Dependencies
 
 Once you have installed gcc, python and boost, the rest of the dependencies are available through `yum`:
 
 ```bash
-yum install git cmake ImageMagic-c++-devel libcurl-devel libpng-devel
+yum install git cmake ImageMagick-c++-devel libcurl-devel libpng-devel
 ```
 
 ## Compiling python-sopnet
@@ -72,7 +87,7 @@ yum install git cmake ImageMagic-c++-devel libcurl-devel libpng-devel
 To compile and test python-sopnet, first you need to tell CMake where to find some of the libraries you just installed. From the instructions above with Developer Toolset 3, this would be something like:
 
 ```bash
-export CMAKE_PREFIX_PATH=/usr/local:/opt/rh/python27/$USER/usr/
+export CMAKE_PREFIX_PATH=/usr/local:/usr/local/hdf5:/opt/rh/python27/$USER/usr/
 ```
 
 But these paths can vary. Then run from the root of your python-sopnet git repository:
