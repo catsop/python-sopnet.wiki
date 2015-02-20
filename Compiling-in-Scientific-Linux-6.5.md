@@ -4,7 +4,11 @@ When compiling python-sopnet on Scientific Linux (or CentOS) 6.x, three dependen
 - python >= 2.7
 - boost >= 1.42
 
-This page gives options for satisfying each of these dependencies, then a list of additional dependencies available through `yum` at the end.
+This page gives options for satisfying each of these dependencies, then a list of additional dependencies available through `yum` at the end. Note that these instructions are for a minimal build and do not include several dependencies necessary for a fully functional CATSOP:
+
+- HDF5
+- PostgreSQL >= 9.3
+- Gurobi >= 5
 
 ## gcc
 
@@ -18,9 +22,16 @@ yum install devtoolset-3
 scl enable devtoolset-3 bash
 ```
 
-`gcc -v` should now show version 4.9.1. Since python 2.7 has also been installed, next install boost from the directions below.
+`gcc -v` should now show version 4.9.1.
 
 ## python
+
+If you chose to install Developer Toolset 3.0, simply run:
+
+```bash
+yum install python27
+scl enable python27 bash
+```
 
 If you chose to install Developer Toolset 2.1 instead of 3.0, or installed gcc through another means, you must compile python 2.7 yourself. Following [this guide](http://toomuchdata.com/2014/02/16/how-to-install-python-on-centos/):
 
@@ -46,20 +57,27 @@ cd boost_1_55_0
 ./b2 install --with=all
 ```
 
+Note that python must be installed (and enabled through `scl`, if applicable) before compiling boost in order for boost-python to be built and installed.
+
 ## Additional Dependencies
 
 Once you have installed gcc, python and boost, the rest of the dependencies are available through `yum`:
 
 ```bash
-yum install cmake ImageMagic-c++-devel libcurl-devel libpng-devel
+yum install git cmake ImageMagic-c++-devel libcurl-devel libpng-devel
 ```
 
 ## Compiling python-sopnet
 
-To compile and test python-sopnet, run from the root of your python-sopnet git repository:
+To compile and test python-sopnet, first you need to tell CMake where to find some of the libraries you just installed. From the instructions above with Developer Toolset 3, this would be something like:
 
 ```bash
-export CMAKE_PREFIX_PATH=/usr/local
+export CMAKE_PREFIX_PATH=/usr/local:/opt/rh/python27/$USER/usr/
+```
+
+But these paths can vary. Then run from the root of your python-sopnet git repository:
+
+```bash
 mkdir -p build
 cd build
 cmake ..
