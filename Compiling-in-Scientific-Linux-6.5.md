@@ -97,6 +97,11 @@ mkdir -p build
 cd build
 cmake ..
 make
+```
+
+You can run a simple test binary on the compiled python-sopnet:
+
+```bash
 cd ../test/slices
 ./coresolvertest --disableSegment --disableSolution
 ```
