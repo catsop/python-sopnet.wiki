@@ -1,8 +1,8 @@
 When compiling python-sopnet on Scientific Linux (or CentOS) 6.x, some dependencies cause problems because the versions available via `yum` are not new enough:
 
-- gcc >= 4.6.x
+- gcc >= 4.8.x
 - python >= 2.7
-- boost >= 1.42
+- boost >= 1.49
 - HDF5
 
 This page gives options for satisfying each of these dependencies, then a list of additional dependencies available through `yum` at the end. Note that these instructions are for a minimal build and do not include several dependencies necessary for a fully functional CATSOP:
@@ -47,7 +47,7 @@ make && make altinstall
 
 ## boost
 
-Both `yum` and the Developer Toolsets provide an outdated version of boost, 1.41. Python-sopnet requires at least 1.42. Travis-CI runs 1.48, and most of the active developers use 1.55 (the default in Ubuntu 14.04). You can compile whatever recent version you prefer, but the example below uses 1.55 for consistency:
+Both `yum` and the Developer Toolsets provide an outdated version of boost, 1.41. Python-sopnet requires at least 1.49. Travis-CI runs 1.48, and most of the active developers use 1.55 (the default in Ubuntu 14.04). You can compile whatever recent version you prefer, but the example below uses 1.55 for consistency:
 
 ```bash
 wget http://sourceforge.net/projects/boost/files/boost/1.55.0/boost_1_55_0.tar.gz
